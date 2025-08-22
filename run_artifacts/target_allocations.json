@@ -1,0 +1,112 @@
+[
+    {
+        "symbol":"AAVE",
+        "final_name":"Aave V2",
+        "market_cap":4337075362,
+        "basket":"SATELLITE_MOMENTUM \/ DEFI_BARBELL",
+        "reason":"Selected by '90-Day TVL Growth Momentum' with 90d TVL Growth: +1.12% | Selected by 'DeFi Emerging Growth (Value)' with ps_ratio: 2966.15",
+        "ps_ratio":2966.1503375074,
+        "total_score":null,
+        "target_weight":0.1533333333
+    },
+    {
+        "symbol":"LDO",
+        "final_name":"Lido",
+        "market_cap":1161373381,
+        "basket":"CORE_INDEX \/ DEFI_BARBELL",
+        "reason":"Selected by 'Core Blended Factor (DeFi)' with Total Score: 12.0 | Selected by 'DeFi Quality Compounders (Efficiency)' with revenue_per_tvl: 0.03",
+        "ps_ratio":1.0404112144,
+        "total_score":12.0,
+        "target_weight":0.15
+    },
+    {
+        "symbol":"ENA",
+        "final_name":"Ethena",
+        "market_cap":4273659086,
+        "basket":"SATELLITE_MOMENTUM",
+        "reason":"Selected by 'Pure 30-Day Price Momentum' with 30d Change: 31.0%",
+        "ps_ratio":null,
+        "total_score":null,
+        "target_weight":0.0833333333
+    },
+    {
+        "symbol":"LINK",
+        "final_name":"Chainlink",
+        "market_cap":16500763014,
+        "basket":"SATELLITE_MOMENTUM",
+        "reason":"Selected by 'Pure 30-Day Price Momentum' with 30d Change: 25.7%",
+        "ps_ratio":null,
+        "total_score":null,
+        "target_weight":0.0833333333
+    },
+    {
+        "symbol":"BTC",
+        "final_name":"Bitcoin",
+        "market_cap":2261236429469,
+        "basket":"CORE_INDEX",
+        "reason":"Selected by 'Core Layer-1 Quality (MC\/FDV)' with MCap: $2261236M",
+        "ps_ratio":null,
+        "total_score":null,
+        "target_weight":0.08
+    },
+    {
+        "symbol":"IMX",
+        "final_name":"Immutable",
+        "market_cap":1036951788,
+        "basket":"CORE_INDEX",
+        "reason":"Selected by 'Core Gaming Blue-Chip (Market Cap + Quality)' with MCap: $1037M",
+        "ps_ratio":null,
+        "total_score":null,
+        "target_weight":0.08
+    },
+    {
+        "symbol":"SUSHI",
+        "final_name":"SushiSwap",
+        "market_cap":147421633,
+        "basket":"CORE_INDEX",
+        "reason":"Selected by 'Core Blended Factor (DeFi)' with Total Score: 13.0",
+        "ps_ratio":9.9604163978,
+        "total_score":13.0,
+        "target_weight":0.08
+    },
+    {
+        "symbol":"SOL",
+        "final_name":"Solana",
+        "market_cap":97907187454,
+        "basket":"CORE_INDEX",
+        "reason":"Selected by 'Core Layer-1 Quality (MC\/FDV)' with MCap: $97907M",
+        "ps_ratio":null,
+        "total_score":null,
+        "target_weight":0.08
+    },
+    {
+        "symbol":"ONDO",
+        "final_name":"Ondo Finance",
+        "market_cap":2926210702,
+        "basket":"DEFI_BARBELL",
+        "reason":"Selected by 'DeFi Emerging Growth (Value)' with ps_ratio: 52.30",
+        "ps_ratio":52.2989824773,
+        "total_score":null,
+        "target_weight":0.07
+    },
+    {
+        "symbol":"RUNE",
+        "final_name":"Thorchain DEX",
+        "market_cap":454483205,
+        "basket":"DEFI_BARBELL",
+        "reason":"Selected by 'DeFi Emerging Growth (Value)' with ps_ratio: 53.86",
+        "ps_ratio":53.8587078054,
+        "total_score":null,
+        "target_weight":0.07
+    },
+    {
+        "symbol":"PENDLE",
+        "final_name":"Pendle",
+        "market_cap":879362729,
+        "basket":"DEFI_BARBELL",
+        "reason":"Selected by 'DeFi Quality Compounders (Efficiency)' with revenue_per_tvl: 0.00",
+        "ps_ratio":36.8296714234,
+        "total_score":null,
+        "target_weight":0.07
+    }
+]

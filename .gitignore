@@ -1,0 +1,9 @@
+venv/
+
+# Configuration file with secrets
+config.py
+
+# Python cache
+__pycache__/
+
+cache/
