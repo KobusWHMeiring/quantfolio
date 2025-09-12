@@ -1,8 +1,64 @@
-venv/
-
-# Configuration file with secrets
-
-# Python cache
+# Byte-compiled / optimized / DLL files
 __pycache__/
+*.py[cod]
+*$py.class
 
-cache/
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Virtual Environments
+.env
+venv/
+.venv/
+ENV/
+env/
+VENV/
+
+# --- QUANTFOLIO SPECIFIC ---
+
+# Ignore all data, cache, and log files
+/data/
+/cache/
+/logs/
+/run_artifacts/
+
+# Ignore specific large files in the root
+master_dataset.pkl
+all_protocols.pkl
+
+# Ignore database files
+quantfolio_history.db
+
+# IDE / Editor specific files
+.vscode/
+.idea/
+*.swp
