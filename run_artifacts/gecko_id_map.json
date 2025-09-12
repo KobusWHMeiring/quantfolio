@@ -22,5 +22,18 @@
     "DOLO": "dolomite",
     "JST": "just",
     "IMX": "immutable-x",
-    "ENA": "ethena"
+    "ENA": "ethena",
+    "FORM": "four",
+    "TAO": "bittensor",
+    "BCH": "bitcoin-cash",
+    "HLDR": "helder",
+    "WIRE": "717ai-by-virtuals",
+    "ETHY": "ethy-ai",
+    "ALU": "altura",
+    "TUNA": "defituna",
+    "RENDER": "render-token",
+    "INV": "inverse-finance",
+    "TORN": "tornado-cash",
+    "NEAR": "near",
+    "ADX": "adrena"
 }

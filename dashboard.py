@@ -74,12 +74,39 @@ def load_data():
     conn.close()
     return snapshots_df, trades_df, targets_df
 
+@st.cache_data(ttl=600)
+def get_average_buy_prices(trades_df):
+    """Calculates the weighted average buy price for each asset from the trade history."""
+    if trades_df.empty or 'side' not in trades_df.columns:
+        return {}
+
+    buy_trades = trades_df[trades_df['side'] == 'buy'].copy()
+    if buy_trades.empty:
+        return {}
+
+    buy_trades['asset'] = buy_trades['market'].apply(lambda x: x.split('/')[0])
+
+    # Calculate total USD spent and total amount bought for each asset
+    asset_summary = buy_trades.groupby('asset').agg(
+        total_usd_spent=('usd_value', 'sum'),
+        total_amount_bought=('amount', 'sum')
+    ).reset_index()
+
+    # Avoid division by zero for assets that might have erroneous 'buy' records with 0 amount
+    asset_summary = asset_summary[asset_summary['total_amount_bought'] > 0]
+
+    # Calculate the weighted average price
+    asset_summary['avg_buy_price'] = asset_summary['total_usd_spent'] / asset_summary['total_amount_bought']
+
+    return pd.Series(asset_summary.avg_buy_price.values, index=asset_summary.asset).to_dict()
+
 def main():
     st.set_page_config(page_title="Quantfolio Dashboard", layout="wide")
     st.title("📈 Quantfolio Live Dashboard")
     
     SYMBOL_TO_GECKO_ID = load_gecko_id_map()
     snapshots_df, trades_df, targets_df = load_data()
+    avg_buy_prices = get_average_buy_prices(trades_df)
 
     st.header("Live Portfolio Value")
     # --- MODIFICATION: Fetch live balances instead of from historical snapshots ---
@@ -105,7 +132,18 @@ def main():
         symbol, balance = row['asset'], row['balance']
         gecko_id = SYMBOL_TO_GECKO_ID.get(symbol)
         price = 1.0 if symbol in ['USDT', 'USDC'] else (live_prices.get(gecko_id, 0))
-        live_data.append({'asset': symbol, 'balance': balance, 'live_price_usd': price, 'live_value_usd': balance * price})
+
+        # Get avg buy price and calculate P&L
+        avg_buy_price = avg_buy_prices.get(symbol, 0)
+        pnl_pct = 0.0
+        if avg_buy_price > 0 and price > 0:
+            pnl_pct = ((price - avg_buy_price) / avg_buy_price) * 100
+
+        live_data.append({
+            'asset': symbol, 'balance': balance, 'live_price_usd': price, 
+            'live_value_usd': balance * price, 'avg_buy_price_usd': avg_buy_price,
+            'unrealized_pnl_pct': pnl_pct
+        })
     
     live_portfolio_df = pd.DataFrame(live_data)
     current_total_value = live_portfolio_df['live_value_usd'].sum()
@@ -133,8 +171,39 @@ def main():
 
     with tab1:
         st.subheader("Current Asset Breakdown")
-        st.dataframe(display_df[display_df['live_value_usd'] > 0.01].sort_values(by="live_value_usd", ascending=False), use_container_width=True)
-    
+        
+        # Rename columns for a cleaner display
+        display_df.rename(columns={
+            'asset': 'Asset',
+            'balance': 'Balance',
+            'live_price_usd': 'Live Price (USD)',
+            'live_value_usd': 'Live Value (USD)',
+            'avg_buy_price_usd': 'Avg. Buy Price (USD)',
+            'unrealized_pnl_pct': 'Unrealized P&L (%)',
+            'basket_name': 'Strategy Basket',
+        }, inplace=True)
+
+        st.dataframe(
+            display_df[display_df['Live Value (USD)'] > 0.01].sort_values(by="Live Value (USD)", ascending=False),
+            use_container_width=True,
+            hide_index=True,
+            column_order=[
+                'Asset', 'Live Value (USD)', 'Unrealized P&L (%)', 'Live Price (USD)', 
+                'Avg. Buy Price (USD)', 'Balance', 'Strategy Basket'
+            ],
+            column_config={
+                "Live Value (USD)": st.column_config.NumberColumn(format="$%.2f"),
+                "Live Price (USD)": st.column_config.NumberColumn(format="$%.4f"),
+                "Avg. Buy Price (USD)": st.column_config.NumberColumn(format="$%.4f"),
+                "Unrealized P&L (%)": st.column_config.ProgressColumn(
+                    "Unrealized P&L (%)",
+                    format="%.2f%%",
+                    # Min/max will be inferred from data for auto-scaling
+                ),
+                "Balance": st.column_config.NumberColumn(format="%.4f"),
+            }
+        )
+
     with tab2:
         st.subheader("Complete Trade History")
         if not trades_df.empty:
